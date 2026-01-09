@@ -1,7 +1,7 @@
 // Spotify Web API - Browser-Based Authentication
 // Uses Implicit Grant Flow (no server required)
 
-const CLIENT_ID = 'YOUR_SPOTIFY_CLIENT_ID_HERE'; // User will need to replace this
+const CLIENT_ID = 'fdca9518ca2444d0b2994dc796c1ea63';
 const REDIRECT_URI = window.location.origin + window.location.pathname;
 const SCOPES = 'user-read-private user-read-email playlist-modify-public playlist-modify-private user-top-read';
 
