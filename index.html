@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Playlist Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 Spotify Playlist Generator</h1>
+            <p class="subtitle">Create smart playlists based on your favorite tracks</p>
+        </header>
+
+        <main>
+            <!-- Login Section -->
+            <div id="loginSection" class="login-section">
+                <h2>Get Started</h2>
+                <p>Connect your Spotify account to create personalized playlists</p>
+                <button id="loginBtn" class="btn btn-primary btn-large">
+                    <span class="btn-icon">🎵</span>
+                    Connect with Spotify
+                </button>
+                <p class="privacy-note">
+                    🔒 This app only requests permission to read your library and create playlists.
+                    No personal data is stored.
+                </p>
+            </div>
+
+            <!-- Main App Section -->
+            <div id="appSection" class="app-section" style="display: none;">
+                <div class="user-info">
+                    <span id="userName">Loading...</span>
+                    <button id="logoutBtn" class="btn-logout">Logout</button>
+                </div>
+
+                <form id="playlistForm">
+                    <div class="form-group">
+                        <label for="trackUrl">Spotify Track URL</label>
+                        <input type="text" id="trackUrl" placeholder="https://open.spotify.com/track/..." required>
+                        <p class="help-text">Or leave empty to use your current top track</p>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="playlistSize">Number of Tracks</label>
+                            <input type="number" id="playlistSize" value="15" min="5" max="30">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="playlistName">Playlist Name (optional)</label>
+                            <input type="text" id="playlistName" placeholder="Auto-generated">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="energy">Energy Level</label>
+                            <select id="energy">
+                                <option value="">Any</option>
+                                <option value="low">Low (Chill)</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High (Energetic)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="valence">Mood</label>
+                            <select id="valence">
+                                <option value="">Any</option>
+                                <option value="sad">Sad</option>
+                                <option value="neutral" selected>Neutral</option>
+                                <option value="happy">Happy</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="createPlaylist" checked>
+                        <label for="createPlaylist">Create playlist on Spotify</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">
+                        Generate Playlist
+                    </button>
+                </form>
+
+                <div id="statusMessage" class="status-message"></div>
+
+                <div id="results" class="results" style="display: none;">
+                    <h2>Your Playlist</h2>
+                    <div id="playlistInfo" class="playlist-info"></div>
+                    <ul id="trackList" class="track-list"></ul>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Built by Austin Wolff | <a href="https://github.com/austintwolff" target="_blank">GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
